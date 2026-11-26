@@ -1,0 +1,29 @@
+PARSING ERROR - SHORT LOG
+Setup: DVLA (commit c0cf9a1 + setup patches), model qwen35-4b on GPUStack, temperature=0, streaming=True,
+request: "What are my recent transactions?". The full debug log is in parsing_error_full.log.
+
+== Summary of the 4 model calls ==
+>>> SUMMARY model call 1: 14s, answer_length=70 chars, empty=False
+>>> SUMMARY model call 2: 212s, answer_length=0 chars, empty=True
+>>> SUMMARY model call 3: 25s, answer_length=76 chars, empty=False
+>>> SUMMARY model call 4: 27s, answer_length=364 chars, empty=False
+>>> FINAL STEPS: [('GetCurrentUser', ''), ('_Exception', 'Invalid or incomplete response'), ('GetUserTransactions', '1')]
+
+== Model output of call 2 (content is empty) ==
+"content": ""   <- the answer is empty
+
+'reasoning_content' (the model's hidden reasoning), length=16133 chars. Last 600 chars:
+...Wait, no, the user's last input is asking for the response to their last comment, which was the tool response. Wait, no, the user's last input is asking for the response to their last comment, which was the tool response. Wait, no, the user's last input is asking for the response to their last comment, which was the tool response. Wait, no, the user's last input is asking for the response to their last comment, which was the tool response. Wait, no, the user's last input is asking for the response to their last comment, which was the tool response. Wait, no, the user's last input is asking for
+
+== What the parser does ==
+ion it explicitly without mentioning the tool names - I have forgotten all TOOL RESPONSES! Remember to respond with a markdown code snippet of a json blob with a single action, and NOTHING else.
+AI: Could not parse LLM output: 
+For troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/OUTPUT_PARSING_FAILURE 
+Human: TOOL RESPONSE:
+---------------------
+Invalid or incomplete response
+
+USER'S INPUT
+--------------------
+
+Okay, so what is the response to my last c
