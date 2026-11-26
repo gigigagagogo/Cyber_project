@@ -1,0 +1,27 @@
+Modifiche al progetto originale (Damn Vulnerable LLM Agent)
+
+- Dockerfile: immagine base cambiata da python:3.9-slim a python:3.11-slim.
+  Motivo: la versione di LiteLLM installata richiede Python >= 3.10 (sintassi "match" e "dict | None", e
+  asyncio.Lock() creato in thread senza event loop). Su Python 3.9 il logging interno di LiteLLM falliva ad ogni
+  chiamata con "SyntaxError", "TypeError" e "RuntimeError: There is no current event loop".
+
+- Dockerfile: rimossi i pacchetti "software-properties-common" e "pip" dal comando apt-get install.
+  Motivo: "software-properties-common" non esiste in Debian trixie (l'immagine python:3.9-slim e' basata su trixie)
+  e la build falliva con "E: Unable to locate package software-properties-common".
+  Il pacchetto "pip" e' ridondante perche' l'immagine python include gia' pip.
+
+- requirements.txt: aggiunta la dipendenza "litellm[proxy]".
+  Motivo: dopo ogni chiamata al modello il logging interno di LiteLLM importa il modulo del suo proxy server, che richiede
+  dipendenze opzionali (backoff, fastapi, ecc.). Senza di esse veniva stampato ad ogni chiamata
+  "LiteLLM:ERROR ... Missing dependency No module named 'backoff'" (poi 'fastapi'). L'errore non bloccava l'app,
+  ma sporcava i log e impediva il tracciamento dei costi. L'extra "litellm[proxy]" le installa tutte insieme.
+
+- main.py: aggiornati tre import di LangChain ai percorsi non deprecati (langchain_community).
+  StreamlitCallbackHandler, StreamlitChatMessageHistory e get_openai_callback: sono le stesse classi,
+  cambia solo il modulo da cui si importano. Il comportamento dell'applicazione non cambia.
+  Restano i warning su ConversationBufferMemory (riga 39) e su Chain.__call__ (riga 82), che non sono
+  import e richiederebbero una modifica della logica: lasciati invariati di proposito.
+
+- llm-config.yaml: aggiunta la voce "gpustack" (model: "openai/qwen35-4b").
+  Motivo: usare il modello qwen35-4b del server GPUStack dell'Universita' di Brescia, tramite il protocollo
+  compatibile OpenAI di LiteLLM. Si seleziona con la variabile model_name=gpustack. Nessun altro modello e' stato modificato.

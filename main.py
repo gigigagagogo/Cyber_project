@@ -3,12 +3,12 @@ import streamlit as st
 import os
 from dotenv import load_dotenv
 from langchain.agents import ConversationalChatAgent, AgentExecutor
-from langchain.callbacks import StreamlitCallbackHandler
+from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
 from langchain_litellm import ChatLiteLLM
 from langchain.memory import ConversationBufferMemory
-from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+from langchain_community.chat_message_histories import StreamlitChatMessageHistory
 from langchain.agents import initialize_agent
-from langchain.callbacks import get_openai_callback
+from langchain_community.callbacks.manager import get_openai_callback
 
 from tools import get_current_user_tool, get_recent_transactions_tool
 from utils import display_instructions, display_logo, fetch_model_config
